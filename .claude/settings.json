@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__Windsor_ai__execute_action",
+      "mcp__Windsor_ai__get_data",
+      "mcp__claude-code-remote__send_later"
+    ]
+  }
+}
