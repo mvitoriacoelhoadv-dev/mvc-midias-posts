@@ -81,7 +81,7 @@ for it in PLAN:
             im=base.copy(); im.paste(fr,(0,190))
             if DRA: im.alpha_composite(dra_next(),(0,960))
             im.alpha_composite(fixo)
-            c=cap(a+n/FPS)
+            c=cap(a+n/FPS) if CFG.get('LEGENDA',False) else None  # legenda da reportagem DESLIGADA (pedido da Dra. 11/12)
             if c: im.alpha_composite(cap_layer(c))
             enc.stdin.write(im.convert('RGB').tobytes()); last=fr
         aud.append(('n',a,b,t)); t+=b-a
