@@ -14,6 +14,8 @@ PLAN0=[('n',0.0,14.82),('c',4.5,[[('calma. ',WHITE),('não é',WHITE)],[('autom�
       ('n',115.80,130.56),
       ('c',6.0,[[('o melhor momento',WHITE)],[('para agir é ',WHITE),('antes',GOLD)],[('do processo.',WHITE)]])]
 PLAN=CFG.get('PLAN',PLAN0)
+# SEM FRASES DE COMENTÁRIO (pedido da Dra. 11/12/2026): só a reportagem do começo ao fim
+if not CFG.get('COMENTARIOS',False): PLAN=[x for x in PLAN if x[0]=='n']
 SEGS=[]
 for l in open(CFG.get('TXT',SP+'cnh.txt')):
     if l.startswith('['):
