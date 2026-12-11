@@ -104,10 +104,8 @@ for i,x in enumerate(aud):
     else: fl.append(f"anullsrc=r=48000:cl=stereo,atrim=0:{x[1]}[a{i}]")
     parts.append(f"[a{i}]")
 fl.append("".join(parts)+f"concat=n={len(aud)}:v=0:a=1,aresample=48000,aformat=channel_layouts=stereo[voz]")
-# trilha: -24 dB sob a notícia, sobe nos comentários
-vol="+".join(f"between(t,{x[2]:.2f},{x[2]+x[1]:.2f})" for x in aud if x[0]=='c')
-fl.append(f"[1:a]aloop=-1:size=2e9,atrim=0:{t:.2f},volume='if({vol},0.45,0.07)':eval=frame,afade=t=out:st={t-1.5:.2f}:d=1.5[m]")
-fl.append("[voz][m]amix=inputs=2:normalize=0,loudnorm=I=-14:TP=-1.5[out]")
-subprocess.run(['ffmpeg','-v','error','-y','-i',SRC,'-stream_loop','-1','-i',CFG.get('TRILHA','/tmp/mvc/trilha.wav'),'-i',OUTV.replace('.mp4','_v.mp4'),
- '-filter_complex',";".join(fl),'-map','2:v','-map','[out]','-c:v','copy','-c:a','aac','-b:a','192k','-shortest','-movflags','+faststart',OUTV],check=True)
+# SEM MÚSICA (pedido da Dra. 11/12/2026): só o áudio da reportagem; nos cards, silêncio
+fl.append("[voz]loudnorm=I=-14:TP=-1.5[out]")
+subprocess.run(['ffmpeg','-v','error','-y','-i',SRC,'-i',OUTV.replace('.mp4','_v.mp4'),
+ '-filter_complex',";".join(fl),'-map','1:v','-map','[out]','-c:v','copy','-c:a','aac','-b:a','192k','-shortest','-movflags','+faststart',OUTV],check=True)
 print('ok',OUTV,t)
